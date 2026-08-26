@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARNERS - Exploring Unknown</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==========================================================================
+           COLOR PALETTE & CSS VARIABLES
+           ========================================================================== */
+        :root {
+            --bg-main: #0a0e17;        /* Black/Dark Blue */
+            --bg-card: #111a2e;        /* Deep Blue Card */
+            --bg-nav: #0d1424;         /* Nav Header */
+            --accent-blue: #2563eb;    /* Primary Accent Blue */
+            --accent-hover: #3b82f6;   /* Bright Blue Hover */
+            --text-main: #f8fafc;      /* Crisp White Text */
+            --text-muted: #94a3b8;     /* Muted Gray Text */
+            --border-color: #1e293b;   /* Soft Border */
+            --tag-bg: #1e3a8a;         /* Tag Background */
+            --tag-text: #93c5fd;       /* Tag Text */
+            --danger-color: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: var(--accent-hover);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        a:hover {
+            color: var(--text-main);
+        }
+
+        /* ==========================================================================
+           HEADER & NAVIGATION
+           ========================================================================== */
+        header {
+            background-color: var(--bg-nav);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .brand h1 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand p {
+            font-size: 0.8rem;
+            color: var(--accent-hover);
+            font-style: italic;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 350px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            color: var(--text-main);
+            background-color: var(--accent-blue);
+        }
+
+        /* ==========================================================================
+           MAIN CONTENT AREA & SECTIONS
+           ========================================================================== */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           HOMEPAGE COMPONENTS
+           ========================================================================== */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-card) 0%, #1e293b 100%);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            font-size: 1.05rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: var(--accent-hover);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-card .label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 0.8rem;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .link-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: 0.3s;
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-blue);
+        }
+
+        .link-card i {
+            font-size: 1.8rem;
+            color: var(--accent-hover);
+        }
+
+        .link-card-info h4 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        .link-card-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           RESEARCH REPOSITORY COMPONENTS
+           ========================================================================== */
+        .repo-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .repo-btn-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: var(--text-main);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background-color: var(--border-color);
+            color: var(--text-main);
+            border: none;
+            padding: 0.5rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+
+        .paper-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .paper-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            transition: border-color 0.2s;
+        }
+
+        .paper-card:hover {
+            border-color: #334155;
+        }
+
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .paper-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .status-published { background-color: #065f46; color: #a7f3d0; }
+        .status-review { background-color: #854d0e; color: #fef08a; }
+        .status-draft { background-color: #1e3a8a; color: #bfdbfe; }
+
+        .paper-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .tags-container {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .paper-actions {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================================================
+           TEAM DIRECTORY COMPONENTS
+           ========================================================================== */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            border: 2px solid var(--accent-blue);
+            overflow: hidden;
+        }
+
+        .team-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .team-initials {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .team-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .team-role {
+            font-size: 0.85rem;
+            color: var(--accent-hover);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-focus {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            min-height: 40px;
+        }
+
+        .team-socials {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .team-socials a {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+
+        .team-socials a:hover {
+            color: var(--accent-hover);
+        }
+
+        /* ==========================================================================
+           INDIVIDUAL MEMBER PROFILE PAGE
+           ========================================================================== */
+        .back-nav-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.2s;
+        }
+
+        .back-nav-btn:hover {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border-color: var(--accent-hover);
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .profile-header-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .profile-avatar-large {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-blue);
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #fff;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .profile-details-main {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .profile-role-tag {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.2);
+            color: var(--accent-hover);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 0.4rem 0 0.8rem 0;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+        }
+
+        .profile-tagline {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .profile-links-row {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-section-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.8rem;
+        }
+
+        .profile-section-box h3 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .profile-section-box p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .skills-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-badge {
+            background-color: #1e293b;
+            color: #93c5fd;
+            border: 1px solid #334155;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+        }
+
+        .archive-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .archive-item {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            transition: 0.2s;
+        }
+
+        .archive-item:hover {
+            border-color: var(--accent-hover);
+            transform: translateX(3px);
+        }
+
+        .archive-item-info h4 {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .archive-item-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           MODALS (Add Paper & Details Modal)
+           ========================================================================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(3px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: var(--text-main);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.6rem;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-main);
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--accent-blue);
+        }
+
+        /* ==========================================================================
+           FOOTER & TOAST
+           ========================================================================== */
+        footer {
+            background-color: var(--bg-nav);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--accent-blue);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 12px 18px;
+            position: fixed;
+            z-index: 3000;
+            bottom: 30px;
+            right: 30px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.3s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein { from { bottom: 10px; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+        @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 10px; opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         HEADER & SEARCH
+         ========================================================================== -->
+    <header>
+        <div class="header-container">
+            <div class="brand" onclick="switchTab('home')">
+                <h1><i class="fa-solid fa-microchip"></i> LEARNERS</h1>
+                <p>Exploring Unknown</p>
+            </div>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="globalSearch" placeholder="Search papers, tags, topics..." onkeyup="handleSearch()">
+            </div>
+
+            <nav>
+                <ul>
+                    <li><button class="nav-btn active" onclick="switchTab('home')">Home</button></li>
+                    <li><button class="nav-btn" onclick="switchTab('repository')">Research Repository</button></li>
+                    <li><button class="nav-btn" onclick="switchTab('team')">Team Members</button></li>
+                    <li><button class="nav-btn" onclick="switchTab('portals')">Quick Portals</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         MAIN CONTENT CONTAINER
+         ========================================================================== -->
+    <main>
+
+        <!-- PAGE 1: HOMEPAGE -->
+        <section id="home" class="tab-content active">
+            <div class="hero">
+                <h2>Explorer of Electrical and Electronic Engineering</h2>
+                <p>Welcome to the Group. Our research group is dedicated to investigating unmapped domains across microelectronics, power electronics, renewable energy integrations, and artificial intelligence in circuit design.</p>
+                <button class="btn-primary" style="margin: 0 auto;" onclick="switchTab('repository')"><i class="fa-solid fa-book-open"></i> Explore Research Works</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span class="number" id="stat-papers">0</span>
+                    <span class="label">Organized Works</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-flask"></i>
+                    <span class="number" id="stat-ongoing">4</span>
+                    <span class="label">Ongoing Projects</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-users"></i>
+                    <span class="number" id="stat-members">3</span>
+                    <span class="label">Active Researchers</span>
+                </div>
+            </div>
+
+            <h3 class="section-title">Institutional Portals & Tools</h3>
+            <div class="links-grid" id="homepageLinks"></div>
+        </section>
+
+        <!-- PAGE 2: RESEARCH REPOSITORY -->
+        <section id="repository" class="tab-content">
+            <div class="repo-controls">
+                <h3 class="section-title" style="margin-bottom: 0;">Research Repository & Files</h3>
+                <div class="repo-btn-group">
+                    <button class="btn-secondary" onclick="exportPapersJSON()"><i class="fa-solid fa-file-export"></i> Backup JSON</button>
+                    <button class="btn-secondary" onclick="document.getElementById('importJsonFile').click()"><i class="fa-solid fa-file-import"></i> Restore JSON</button>
+                    <input type="file" id="importJsonFile" accept=".json" style="display: none;" onchange="importPapersJSON(event)">
+                    <button class="btn-primary" onclick="openAddPaperModal()"><i class="fa-solid fa-plus"></i> Add Drive Link</button>
+                </div>
+            </div>
+
+            <div class="paper-grid" id="paperGrid"></div>
+        </section>
+
+        <!-- PAGE 3: TEAM MEMBERS -->
+        <section id="team" class="tab-content">
+            <h3 class="section-title">Group Members</h3>
+            <div class="team-grid" id="teamGrid"></div>
+        </section>
+
+        <!-- PAGE 4: QUICK PORTALS -->
+        <section id="portals" class="tab-content">
+            <h3 class="section-title">Quick Portals & Academic Tools</h3>
+            <div class="links-grid" id="quickLinks"></div>
+        </section>
+
+        <!-- PAGE 5: INDIVIDUAL MEMBER PROFILE -->
+        <section id="member-profile" class="tab-content">
+            <button class="back-nav-btn" onclick="switchTab('team')"><i class="fa-solid fa-arrow-left"></i> Back to Team Directory</button>
+            <div id="memberProfileContainer"></div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+         ADD PAPER MODAL
+         ========================================================================== -->
+    <div class="modal" id="paperModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAddPaperModal()">&times;</span>
+            <h3 style="margin-bottom: 1rem;">Add Research Paper / Drive Link</h3>
+            <form id="addPaperForm" onsubmit="savePaper(event)">
+                <div class="form-group">
+                    <label>Paper / File Title *</label>
+                    <input type="text" id="paperTitle" required placeholder="e.g., Analysis of GaN Inverters for Renewable Microgrids">
+                </div>
+                <div class="form-group">
+                    <label>Authors *</label>
+                    <input type="text" id="paperAuthors" required placeholder="e.g., A. Rahman, B. Smith">
+                </div>
+                <div class="form-group">
+                    <label>Google Drive / Cloud File Link *</label>
+                    <input type="url" id="paperDriveUrl" required placeholder="https://drive.google.com/file/d/...">
+                </div>
+                <div class="form-group">
+                    <label>Category / Field</label>
+                    <input type="text" id="paperCategory" placeholder="e.g., Power Electronics">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="paperStatus">
+                        <option value="Published">Published</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Drafting">Drafting / In-Progress</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" id="paperTags" placeholder="e.g., GaN, Microgrid, Inverter">
+                </div>
+                <div class="form-group">
+                    <label>Abstract / Brief Description</label>
+                    <textarea id="paperAbstract" rows="3" placeholder="Enter short summary..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>BibTeX Citation (Optional)</label>
+                    <textarea id="paperBibtex" rows="3" placeholder="@article{...}"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">Save Entry</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         DETAILS MODAL (Abstract & BibTeX View)
+         ========================================================================== -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeDetailsModal()">&times;</span>
+            <h3 id="detailsTitle" style="margin-bottom: 0.5rem;"></h3>
+            <p id="detailsAuthors" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;"></p>
+            <div style="margin-bottom: 1.2rem;">
+                <h4 style="font-size: 0.95rem; color: var(--accent-hover);"><i class="fa-solid fa-align-left"></i> Abstract</h4>
+                <p id="detailsAbstract" style="font-size: 0.9rem; margin-top: 0.4rem; color: #cbd5e1; line-height: 1.6;"></p>
+            </div>
+            <div id="bibtexSection" style="margin-bottom: 0.5rem; display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem;">
+                    <h4 style="font-size: 0.95rem; color: var(--accent-hover);"><i class="fa-solid fa-quote-right"></i> BibTeX</h4>
+                    <button class="btn-secondary" id="copyDetailsBibtexBtn" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-copy"></i> Copy</button>
+                </div>
+                <pre id="detailsBibtex" style="background: var(--bg-main); padding: 0.8rem; border-radius: 4px; font-size: 0.8rem; overflow-x: auto; white-space: pre-wrap; color: #94a3b8; border: 1px solid var(--border-color);"></pre>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">Message</div>
+
+    <!-- ==========================================================================
+         FOOTER & JAVASCRIPT LOGIC
+         ========================================================================== -->
+    <footer>
+        &copy; LEARNERS - Exploring Unknown EEE Fields. Built for academic research.
+    </footer>
+
+    <script>
+        const REPOSITORY_FILES = [
+            {
+                id: 1,
+                title: "Summary of EEE dept. of RU",
+                authors: "Jisan",
+                category: "Analysis",
+                status: "Published",
+                driveUrl: "https://drive.google.com/file/d/18ALJVWbl8zVWG0JdELexM-XBHZHERwXy/view?usp=drivesdk",
+                tags: ["research", "analysis"],
+                abstract: "This research work presents a compact, high-efficiency GaN power converter architecture for high-frequency switching operations in urban microgrids.",
+                bibtex: "@article{learners2026,\n  title={Summary of EEE dept. of RU},\n  author={Jisan},\n  year={2026}\n}"
+            }       
+        ];
+
+        const HOMEPAGE_CONFIG = {
+            title: "Explorer of Electrical and Electronic Engineering",
+            description: "Welcome to the Group. Our research group is dedicated to investigating unmapped domains across microelectronics, power electronics, renewable energy integrations, and artificial intelligence in circuit design.",
+            ongoingProjects: 4
+        };
+
+        // ==========================================================================
+        // TEAM MEMBERS WITH INDIVIDUAL ARCHIVES & DESCRIPTIONS
+        // ==========================================================================
+        const TEAM_MEMBERS = [
+            {
+                id: "sakib-ahmed",
+                name: "Sakib Ahmed",
+                role: "Undergraduate Researcher",
+                focus: "Expert in Mathematics and Numerical Modeling",
+                photoDriveLink: "https://drive.google.com/file/d/1YrsqcTMhzLAmWf4WzqCPj8plVqohok21/view?usp=sharing",
+                email: "s2510779123@ru.ac.bd",
+                linkedin: "https://www.linkedin.com/in/sakib-ahmed-5a2361430?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+                scholar: "#",
+                github: "",
+                bio: "Sakib leads the analytical modeling and mathematical formulations for our ongoing electronic design projects. His primary focus is on theoretical circuit derivations, high-voltage stability proofs, and advanced numerical simulations.",
+                skills: ["Applied Mathematics", "Circuit Analysis", "MATLAB Simulation", "Numerical Modeling", "Electromagnetics"],
+                archives: [
+                    {
+                        title: "Sakib's Main Google Drive Archive",
+                        description: "Primary workspace containing mathematical models, project notes, and working drafts.",
+                        url: "https://drive.google.com/drive/folders/1v0mclN7ylp0xVPwO5qT47XlTrBWXcJJJ",
+                        icon: "fa-brands fa-google-drive"
+                    },
+                    {
+                        title: "Mathematical Formulas & Calculation Sheet",
+                        description: "Standard formulas and derivation notes for EEE power conversions.",
+                        url: "https://drive.google.com/drive/folders/1v0mclN7ylp0xVPwO5qT47XlTrBWXcJJJ",
+                        icon: "fa-solid fa-square-root-variable"
+                    }
+                ]
+            },
+            {
+                id: "jisan-hosen",
+                name: "Jisan Hosen",
+                role: "Undergraduate Researcher",
+                focus: "Expert in Computer Programming & Automation",
+                photoDriveLink: "https://drive.google.com/file/d/1vv4R6imiDgI9lhAKZk20TWyqSx0NsXVl/view?usp=drivesdk",
+                email: "s2510579121@gmail.com",
+                linkedin: "https://www.linkedin.com/in/jisan-hosan-a732b8407",
+                scholar: "#",
+                github: "",
+                bio: "Jisan is responsible for software architecture, algorithmic modeling, embedded automation, and script design. He specializes in connecting firmware with simulation platforms and optimizing high-frequency computational algorithms.",
+                skills: ["C/C++", "Python", "Embedded Systems", "Web Architecture", "Algorithm Design", "Automation"],
+                archives: [
+                    {
+                        title: "Jisan's Primary Cloud Workspace",
+                        description: "Central repository of source code, technical reports, and software tools.",
+                        url: "https://drive.google.com/drive/folders/1t1BVKdvv3-zEIXbvPQPIBUR9usCi1EyL",
+                        icon: "fa-brands fa-google-drive"
+                    },
+                    {
+                        title: "Code Scripts & Data Analysis Files",
+                        description: "Automated simulation data processors and analytical scripts.",
+                        url: "https://drive.google.com/drive/folders/1t1BVKdvv3-zEIXbvPQPIBUR9usCi1EyL",
+                        icon: "fa-solid fa-code"
+                    }
+                ]
+            },
+            {
+                id: "taslim-alam-raihan",
+                name: "Taslim Alam Raihan",
+                role: "Undergraduate Researcher",
+                focus: "Speaker & Presentation Specialist",
+                photoDriveLink: "https://drive.google.com/file/d/1fZGptKdcSdpL7b7Jc8mfzscLzWl4knya/view?usp=drivesdk",
+                email: "s2510179147@ru.ac.bd",
+                linkedin: "#",
+                scholar: "",
+                github: "#",
+                bio: "Taslim coordinates academic presentations, symposium deliverable design, and research communication. He ensures that experimental and theoretical findings are structured and presented compellingly for conferences and peer reviews.",
+                skills: ["Technical Presentation", "Research Communication", "Conference Deliverables", "Slide Engineering", "Academic Writing"],
+                archives: [
+                    {
+                        title: "Raihan's Presentation & Slide Archive",
+                        description: "Conference slide decks, academic posters, and presentation materials.",
+                        url: "https://drive.google.com/drive/folders/14VVY_JYvyPwJKo_6bzZuV_tXT3SjKW4Q",
+                        icon: "fa-brands fa-google-drive"
+                    },
+                    {
+                        title: "Project Documentation & Reports",
+                        description: "Formatted seminar handouts and literature review compilations.",
+                        url: "https://drive.google.com/drive/folders/14VVY_JYvyPwJKo_6bzZuV_tXT3SjKW4Q",
+                        icon: "fa-solid fa-file-powerpoint"
+                    }
+                ]
+            }
+        ];
+
+        const QUICK_LINKS = [
+            {
+                title: "University Portal",
+                description: "Access official university resources",
+                url: "https://www.ru.ac.bd/",
+                icon: "fa-solid fa-graduation-cap",
+                location: "homepage"
+            },
+            {
+                title: "EEE Department Link",
+                description: "Official Department Updates & Notices",
+                url: "https://www.ru.ac.bd/eee/",
+                icon: "fa-solid fa-bolt",
+                location: "homepage"
+            },
+            {
+                title: "GitHub Quick Hub",
+                description: "Access source code & repositories",
+                url: "https://github.com",
+                icon: "fa-brands fa-github",
+                location: "homepage"
+            },
+            {
+                title: "Societies of IEEE",
+                description: "Access societies of IEEE",
+                url: "https://www.ieee.org/communities-connection/societies-councils-and-communities/societies",
+                icon: "fa-solid fa-pen-nib",
+                location: "homepage"
+            },
+            {
+                title: "IEEE Xplore",
+                description: "Search IEEE literature",
+                url: "https://ieeexplore.ieee.org",
+                icon: "fa-solid fa-book",
+                location: "quick"
+            },
+            {
+                title: "Erasmus Mundus",
+                description: "Access to Erasmus Mundus",
+                url: "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+                icon: "fa-solid fa-scroll",
+                location: "quick"
+            },
+            {
+                title: "MATLAB Online",
+                description: "Simulation and mathematical modeling",
+                url: "https://matlab.mathworks.com",
+                icon: "fa-solid fa-calculator",
+                location: "quick"
+            }
+            
+         
+        ];
+
+        function driveImageUrl(driveUrl) {
+            if (!driveUrl) return "";
+            const match = driveUrl.match(/(?:\/d\/|id=)([a-zA-Z0-9_-]+)/);
+            return match ? `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000` : driveUrl;
+        }
+
+        function getInitials(name) {
+            return name.split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+        }
+
+        function renderTeamMembers() {
+            const grid = document.getElementById("teamGrid");
+            if (!grid) return;
+
+            grid.innerHTML = TEAM_MEMBERS.map(member => {
+                const imageUrl = driveImageUrl(member.photoDriveLink);
+                const avatar = imageUrl
+                    ? `<img src="${escapeHTML(imageUrl)}" alt="${escapeHTML(member.name)}" class="team-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                       <span class="team-initials" style="display:none;">${escapeHTML(getInitials(member.name))}</span>`
+                    : `<span class="team-initials">${escapeHTML(getInitials(member.name))}</span>`;
+
+                return `
+                    <div class="team-card">
+                        <div class="team-avatar">${avatar}</div>
+                        <div class="team-name">${escapeHTML(member.name)}</div>
+                        <div class="team-role">${escapeHTML(member.role)}</div>
+                        <div class="team-focus">${escapeHTML(member.focus)}</div>
+                        <div class="team-socials">
+                            ${member.email ? `<a href="mailto:${escapeHTML(member.email)}" title="Email"><i class="fa-solid fa-envelope"></i></a>` : ""}
+                            ${member.linkedin && member.linkedin !== "#" ? `<a href="${escapeHTML(member.linkedin)}" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>` : ""}
+                            ${member.scholar && member.scholar !== "#" ? `<a href="${escapeHTML(member.scholar)}" target="_blank" rel="noopener" title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>` : ""}
+                            ${member.github && member.github !== "#" ? `<a href="${escapeHTML(member.github)}" target="_blank" rel="noopener" title="GitHub"><i class="fa-brands fa-github"></i></a>` : ""}
+                        </div>
+                        <button class="btn-primary" style="font-size: 0.85rem; padding: 0.45rem 1rem; width: 100%; justify-content: center;" onclick="viewMemberProfile('${member.id}')">
+                            <i class="fa-solid fa-id-card"></i> View Profile & Archive
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("stat-members").innerText = TEAM_MEMBERS.length;
+        }
+
+        // ==========================================================================
+        // RENDER INDIVIDUAL MEMBER PROFILE VIEW
+        // ==========================================================================
+        function viewMemberProfile(memberId) {
+            const member = TEAM_MEMBERS.find(m => m.id === memberId);
+            if (!member) return;
+
+            const container = document.getElementById("memberProfileContainer");
+            const imageUrl = driveImageUrl(member.photoDriveLink);
+            const avatar = imageUrl
+                ? `<img src="${escapeHTML(imageUrl)}" alt="${escapeHTML(member.name)}" class="team-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                   <span class="team-initials" style="display:none;">${escapeHTML(getInitials(member.name))}</span>`
+                : `<span class="team-initials">${escapeHTML(getInitials(member.name))}</span>`;
+
+            // Render Member Archives
+            const archivesHtml = (member.archives || []).map(arc => `
+                <div class="archive-item">
+                    <div class="archive-item-info">
+                        <h4><i class="${escapeHTML(arc.icon || 'fa-solid fa-folder')}"></i> ${escapeHTML(arc.title)}</h4>
+                        <p>${escapeHTML(arc.description)}</p>
+                    </div>
+                    <a href="${escapeHTML(arc.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; white-space: nowrap;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open
+                    </a>
+                </div>
+            `).join("");
+
+            // Render Skills Badges
+            const skillsHtml = (member.skills || []).map(skill => `
+                <span class="skill-badge">${escapeHTML(skill)}</span>
+            `).join("");
+
+            container.innerHTML = `
+                <div class="profile-container">
+                    <div class="profile-header-card">
+                        <div class="profile-avatar-large">
+                            ${avatar}
+                        </div>
+                        <div class="profile-details-main">
+                            <h2 class="profile-name">${escapeHTML(member.name)}</h2>
+                            <div class="profile-role-tag"><i class="fa-solid fa-graduation-cap"></i> ${escapeHTML(member.role)}</div>
+                            <div class="profile-tagline">${escapeHTML(member.focus)}</div>
+                            <div class="profile-links-row">
+                                ${member.email ? `<a href="mailto:${escapeHTML(member.email)}" class="btn-secondary"><i class="fa-solid fa-envelope"></i> Email</a>` : ""}
+                                ${member.linkedin && member.linkedin !== "#" ? `<a href="${escapeHTML(member.linkedin)}" target="_blank" rel="noopener" class="btn-secondary"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>` : ""}
+                                ${member.scholar && member.scholar !== "#" ? `<a href="${escapeHTML(member.scholar)}" target="_blank" rel="noopener" class="btn-secondary"><i class="fa-solid fa-graduation-cap"></i> Scholar</a>` : ""}
+                                ${member.github && member.github !== "#" ? `<a href="${escapeHTML(member.github)}" target="_blank" rel="noopener" class="btn-secondary"><i class="fa-brands fa-github"></i> GitHub</a>` : ""}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-info-grid">
+                        <div class="profile-section-box">
+                            <h3><i class="fa-solid fa-user-tag"></i> About & Research Focus</h3>
+                            <p>${escapeHTML(member.bio || "No detailed biography provided.")}</p>
+                            
+                            <h4 style="margin-top: 1.5rem; font-size: 0.95rem; color: var(--accent-hover);">Core Competencies & Skills</h4>
+                            <div class="skills-badges">
+                                ${skillsHtml}
+                            </div>
+                        </div>
+
+                        <div class="profile-section-box">
+                            <h3><i class="fa-solid fa-box-archive"></i> Personal Archive & Resource Vault</h3>
+                            <div class="archive-list">
+                                ${archivesHtml.length > 0 ? archivesHtml : '<p style="color: var(--text-muted);">No archive entries available.</p>'}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            switchTab('member-profile', false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderQuickLinks() {
+            const makeCards = (location) => QUICK_LINKS
+                .filter(link => link.location === location || link.location === "both")
+                .map(link => `
+                    <a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer" class="link-card">
+                        <i class="${escapeHTML(link.icon)}"></i>
+                        <div class="link-card-info">
+                            <h4>${escapeHTML(link.title)}</h4>
+                            <p>${escapeHTML(link.description)}</p>
+                        </div>
+                    </a>
+                `).join("");
+
+            document.getElementById("homepageLinks").innerHTML = makeCards("homepage");
+            document.getElementById("quickLinks").innerHTML = makeCards("quick");
+        }
+
+        function renderHomepage() {
+            const heroTitle = document.querySelector("#home .hero h2");
+            const heroDescription = document.querySelector("#home .hero p");
+            if (heroTitle) heroTitle.innerText = HOMEPAGE_CONFIG.title;
+            if (heroDescription) heroDescription.innerText = HOMEPAGE_CONFIG.description;
+            document.getElementById("stat-ongoing").innerText = HOMEPAGE_CONFIG.ongoingProjects;
+        }
+
+        function switchTab(tabId, updateNav = true) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add('active');
+            
+            if (updateNav) {
+                const activeBtn = Array.from(document.querySelectorAll('.nav-btn')).find(btn => 
+                    btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(`'${tabId}'`)
+                );
+                if (activeBtn) activeBtn.classList.add('active');
+            }
+        }
+
+        function loadPapers() {
+            const stored = localStorage.getItem('group_eee_papers');
+            return stored ? JSON.parse(stored) : REPOSITORY_FILES;
+        }
+
+        function savePapersToStorage(papers) {
+            localStorage.setItem('group_eee_papers', JSON.stringify(papers));
+            renderPapers(document.getElementById('globalSearch').value);
+            updateStats();
+        }
+
+        function renderPapers(filterQuery = '') {
+            const papers = loadPapers();
+            const grid = document.getElementById('paperGrid');
+            grid.innerHTML = '';
+
+            const query = filterQuery.trim().toLowerCase();
+            const filtered = papers.filter(p => {
+                return p.title.toLowerCase().includes(query) ||
+                       p.authors.toLowerCase().includes(query) ||
+                       (p.category && p.category.toLowerCase().includes(query)) ||
+                       (p.tags && p.tags.some(t => t.toLowerCase().includes(query)));
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 2rem 0;">No research entries match your search query.</p>`;
+                return;
+            }
+
+            filtered.forEach(paper => {
+                const statusClass = paper.status === 'Published' ? 'status-published' : 
+                                   paper.status === 'Under Review' ? 'status-review' : 'status-draft';
+
+                const card = document.createElement('div');
+                card.className = 'paper-card';
+                card.innerHTML = `
+                    <div class="paper-header">
+                        <div class="paper-title">${escapeHTML(paper.title)}</div>
+                        <span class="status-badge ${statusClass}">${escapeHTML(paper.status)}</span>
+                    </div>
+                    <div class="paper-meta">
+                        <i class="fa-solid fa-user"></i> ${escapeHTML(paper.authors)} &nbsp;|&nbsp; 
+                        <i class="fa-solid fa-folder"></i> ${escapeHTML(paper.category || 'General')}
+                    </div>
+                    <div class="tags-container">
+                        ${(paper.tags || []).map(t => `<span class="tag">#${escapeHTML(t.trim())}</span>`).join('')}
+                    </div>
+                    <div class="paper-actions">
+                        <a href="${escapeHTML(paper.driveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+                            <i class="fa-brands fa-google-drive"></i> Open Drive Link
+                        </a>
+                        <button class="btn-secondary" onclick="openDetailsModal(${paper.id})"><i class="fa-solid fa-circle-info"></i> Abstract & BibTeX</button>
+                        ${paper.bibtex && paper.bibtex.trim() !== '' ? `<button class="btn-secondary" onclick="copyPaperBibtex(${paper.id})"><i class="fa-solid fa-copy"></i> BibTeX</button>` : ''}
+                        <button class="btn-secondary" style="color: var(--danger-color);" onclick="deletePaper(${paper.id})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag] || tag));
+        }
+
+        function savePaper(e) {
+            e.preventDefault();
+            const papers = loadPapers();
+
+            const newPaper = {
+                id: Date.now(),
+                title: document.getElementById('paperTitle').value,
+                authors: document.getElementById('paperAuthors').value,
+                driveUrl: document.getElementById('paperDriveUrl').value,
+                category: document.getElementById('paperCategory').value || 'Uncategorized',
+                status: document.getElementById('paperStatus').value,
+                tags: document.getElementById('paperTags').value.split(',').map(t => t.trim()).filter(t => t !== ''),
+                abstract: document.getElementById('paperAbstract').value || 'No abstract provided.',
+                bibtex: document.getElementById('paperBibtex').value || ''
+            };
+
+            papers.unshift(newPaper);
+            savePapersToStorage(papers);
+            closeAddPaperModal();
+            document.getElementById('addPaperForm').reset();
+            showToast('New Drive link saved successfully!');
+        }
+
+        function deletePaper(id) {
+            if (confirm("Are you sure you want to remove this paper record?")) {
+                let papers = loadPapers();
+                papers = papers.filter(p => p.id !== id);
+                savePapersToStorage(papers);
+                showToast('Entry removed.');
+            }
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('globalSearch').value;
+            if (query.trim() !== '' && !document.getElementById('repository').classList.contains('active')) {
+                switchTab('repository');
+            }
+            renderPapers(query);
+        }
+
+        function updateStats() {
+            const papers = loadPapers();
+            document.getElementById('stat-papers').innerText = papers.length;
+        }
+
+        function openAddPaperModal() {
+            document.getElementById('paperModal').style.display = 'flex';
+        }
+
+        function closeAddPaperModal() {
+            document.getElementById('paperModal').style.display = 'none';
+        }
+
+        function openDetailsModal(id) {
+            const papers = loadPapers();
+            const paper = papers.find(p => p.id === id);
+            if (!paper) return;
+
+            document.getElementById('detailsTitle').innerText = paper.title;
+            document.getElementById('detailsAuthors').innerText = `Authors: ${paper.authors}`;
+            document.getElementById('detailsAbstract').innerText = paper.abstract;
+
+            const bibSection = document.getElementById('bibtexSection');
+            if (paper.bibtex && paper.bibtex.trim() !== '') {
+                document.getElementById('detailsBibtex').innerText = paper.bibtex;
+                document.getElementById('copyDetailsBibtexBtn').onclick = () => copyPaperBibtex(paper.id);
+                bibSection.style.display = 'block';
+            } else {
+                bibSection.style.display = 'none';
+            }
+
+            document.getElementById('detailsModal').style.display = 'flex';
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('detailsModal').style.display = 'none';
+        }
+
+        function copyPaperBibtex(id) {
+            const papers = loadPapers();
+            const paper = papers.find(p => p.id === id);
+            if (paper && paper.bibtex) {
+                navigator.clipboard.writeText(paper.bibtex).then(() => {
+                    showToast('BibTeX copied to clipboard!');
+                }).catch(() => {
+                    showToast('Failed to copy to clipboard.');
+                });
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.className = 'show';
+            setTimeout(() => { toast.className = toast.className.replace('show', ''); }, 3000);
+        }
+
+        function exportPapersJSON() {
+            const papers = loadPapers();
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(papers, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", `learners_papers_backup_${new Date().toISOString().slice(0, 10)}.json`);
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+            showToast('Backup JSON exported!');
+        }
+
+        function importPapersJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    if (Array.isArray(importedData)) {
+                        savePapersToStorage(importedData);
+                        showToast('Repository restored successfully!');
+                    } else {
+                        alert('Invalid JSON structure. Expected an array of papers.');
+                    }
+                } catch (err) {
+                    alert('Error parsing JSON file.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAddPaperModal();
+                closeDetailsModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!localStorage.getItem('group_eee_papers')) {
+                localStorage.setItem('group_eee_papers', JSON.stringify(REPOSITORY_FILES));
+            }
+            renderHomepage();
+            renderTeamMembers();
+            renderQuickLinks();
+            renderPapers();
+            updateStats();
+        });
+    </script>
+</body>
+</html>
